@@ -6,6 +6,8 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Sin publicar]
 
+## [1.6.1] - 2026-12-08
+
 ### Seguridad
 
 - Socket.IO usa engine.io 6.6.13 y ws 8.23.1, que corrigen tres fallos de denegación de servicio ([GHSA-v775-f652-7rv6](https://github.com/advisories/GHSA-v775-f652-7rv6), [GHSA-c8pq-854x-25q2](https://github.com/advisories/GHSA-c8pq-854x-25q2), [GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr)): un cliente de la red podía tumbar el servidor.
@@ -160,7 +162,8 @@ Primera versión estable.
 - Cargar una partida o importar personajes no se sincronizaba con los demás jugadores.
 - El zoom saltaba al llegar a los límites.
 
-[Sin publicar]: https://github.com/AlexandreColl/DnDMapBattle/compare/v1.6.0...HEAD
+[Sin publicar]: https://github.com/AlexandreColl/DnDMapBattle/compare/v1.6.1...HEAD
+[1.6.1]: https://github.com/AlexandreColl/DnDMapBattle/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/AlexandreColl/DnDMapBattle/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/AlexandreColl/DnDMapBattle/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/AlexandreColl/DnDMapBattle/compare/v1.3.0...v1.4.0
