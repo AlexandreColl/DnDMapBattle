@@ -6,6 +6,11 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Sin publicar]
 
+### Seguridad
+
+- Socket.IO usa engine.io 6.6.13 y ws 8.23.1, que corrigen tres fallos de denegación de servicio ([GHSA-v775-f652-7rv6](https://github.com/advisories/GHSA-v775-f652-7rv6), [GHSA-c8pq-854x-25q2](https://github.com/advisories/GHSA-c8pq-854x-25q2), [GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr)): un cliente de la red podía tumbar el servidor.
+- Corregidas también las vulnerabilidades de cross-spawn y minimatch en las herramientas de desarrollo (ESLint 10.16). Ya no hace falta forzar la versión de minimatch.
+
 ## [1.6.0] - 2026-11-24
 
 ### Añadido
