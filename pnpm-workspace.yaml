@@ -15,6 +15,6 @@ blockExoticSubdeps: true
 # Security patches that the dependents' ranges do not reach yet. Remove each
 # one once they update.
 overrides:
-  # GHSA-g3hv-75wg-m249 (ReDoS) is fixed only in 11.x; ESLint still asks for
-  # ^10 and uses the same API.
-  minimatch@<11.0.1: ^11.0.2
+  # GHSA-37g9-w4hg-h9qr (DoS) is fixed only in ws 8.23; engine.io-client 6.6.8,
+  # used by socket.io-client in the tests, still asks for ~8.21.
+  engine.io-client>ws: ^8.23.1
