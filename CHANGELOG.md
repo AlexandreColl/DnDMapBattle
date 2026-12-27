@@ -6,6 +6,8 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Sin publicar]
 
+## [1.6.3] - 2026-12-27
+
 ### Corregido
 
 - En pantallas táctiles con Brave, deslizar el dedo hacia la derecha sobre el panel lateral ya no vuelve a la página anterior ni saca de la partida.
@@ -187,7 +189,8 @@ Primera versión estable.
 - Cargar una partida o importar personajes no se sincronizaba con los demás jugadores.
 - El zoom saltaba al llegar a los límites.
 
-[Sin publicar]: https://github.com/AlexandreColl/DnDMapBattle/compare/v1.6.2...HEAD
+[Sin publicar]: https://github.com/AlexandreColl/DnDMapBattle/compare/v1.6.3...HEAD
+[1.6.3]: https://github.com/AlexandreColl/DnDMapBattle/compare/v1.6.2...v1.6.3
 [1.6.2]: https://github.com/AlexandreColl/DnDMapBattle/compare/v1.6.1...v1.6.2
 [1.6.1]: https://github.com/AlexandreColl/DnDMapBattle/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/AlexandreColl/DnDMapBattle/compare/v1.5.0...v1.6.0
