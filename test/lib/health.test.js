@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {
   adjustHp,
@@ -38,8 +38,8 @@ describe("hit points", () => {
     expect(adjustHp(null, null, -5)).toBeNull();
   });
 
-  it("stays consistent whatever comes in", () => {
-    fc.assert(
+  it("stays consistent whatever comes in", async () => {
+    await fc.assert(
       fc.property(fc.anything(), fc.anything(), (hp, maxHp) => {
         const health = normalizeHealth(hp, maxHp);
         if (health.maxHp == null) {

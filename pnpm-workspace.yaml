@@ -11,10 +11,3 @@ minimumReleaseAge: 4320
 # Reject transitive dependencies from git/tarball URLs (pnpm 11+ default,
 # kept explicit).
 blockExoticSubdeps: true
-
-# Security patches that the dependents' ranges do not reach yet. Remove each
-# one once they update.
-overrides:
-  # GHSA-37g9-w4hg-h9qr (DoS) is fixed only in ws 8.23; engine.io-client 6.6.8,
-  # used by socket.io-client in the tests, still asks for ~8.21.
-  engine.io-client>ws: ^8.23.1
