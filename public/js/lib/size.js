@@ -16,6 +16,14 @@ export function fitsGrid(row, col, size, rows, cols) {
   return row >= 0 && col >= 0 && row + size <= rows && col + size <= cols;
 }
 
+/** The tokens that lie whole inside a grid, at their character's size. */
+export function tokensInside(tokens, characters, rows, cols) {
+  return tokens.filter((token) => {
+    const char = characters.find((c) => c.id === token.characterId);
+    return fitsGrid(token.row, token.col, characterSize(char), rows, cols);
+  });
+}
+
 /**
  * Anchor for a token of `size` dropped on row, col: centered on that cell
  * and moved back inside the grid when it would stick out.
