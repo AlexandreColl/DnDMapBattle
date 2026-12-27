@@ -6,6 +6,10 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Sin publicar]
 
+### Corregido
+
+- En pantallas táctiles con Brave, deslizar el dedo hacia la derecha sobre el panel lateral ya no vuelve a la página anterior ni saca de la partida.
+
 ## [1.6.2] - 2026-12-27
 
 ### Corregido

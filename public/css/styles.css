@@ -60,6 +60,11 @@ body {
   overflow: hidden;
 }
 
+html {
+  /* A swipe on the panel must not go back and leave the game. */
+  overscroll-behavior-x: none;
+}
+
 body {
   display: flex;
   background: var(--bg-1);
