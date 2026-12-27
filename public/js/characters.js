@@ -44,7 +44,8 @@ function createCharacterItem(char) {
     const current = latest();
     if (current) setInitiative(current, initiative.value.trim());
   });
-  initiative.addEventListener("keydown", (e) => {
+  // On release: by then the browser has already saved ("change") on its own.
+  initiative.addEventListener("keyup", (e) => {
     if (e.key === "Enter") initiative.blur();
   });
   // What was typed may have been capped, or changed by someone else. Going to
