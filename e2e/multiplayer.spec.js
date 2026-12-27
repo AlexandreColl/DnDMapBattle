@@ -224,6 +224,39 @@ test("turns start at the top and pass on when their owner leaves", async ({
   await expect(player.locator("#turn-display")).toHaveText("Cid");
 });
 
+test("typing an initiative survives changes made by others", async ({
+  openDm,
+  openPlayer,
+}) => {
+  const dm = await openDm();
+  const player = await openPlayer();
+  await generateGrid(dm, 5, 8);
+  for (const name of ["Aria", "Bea", "Cid"]) await addCharacter(dm, { name });
+  await dragTo(
+    dm,
+    dm.locator(".char-item", { hasText: "Aria" }),
+    cell(dm, 1, 1),
+  );
+  const initiativeOf = (page) =>
+    page.locator(".char-item", { hasText: "Bea" }).locator(".char-initiative");
+
+  await initiativeOf(player).click();
+  await player.keyboard.type("1");
+  await dragTo(dm, dm.locator(".token"), cell(dm, 3, 5));
+  await expect(cell(player, 3, 5).locator(".token")).toBeVisible();
+  await player.keyboard.type("7");
+  await player.keyboard.press("Enter");
+
+  await expect(initiativeOf(dm)).toHaveValue("17");
+  await expect(initiativeOf(player)).toHaveValue("17");
+  await expect(initiativeOf(player)).not.toBeFocused();
+  await expect(player.locator(".char-item .char-name")).toHaveText([
+    "Aria",
+    "Bea",
+    "Cid",
+  ]);
+});
+
 test("measuring shows the distance between two cells", async ({ openDm }) => {
   const dm = await openDm();
   await generateGrid(dm, 6, 6);
