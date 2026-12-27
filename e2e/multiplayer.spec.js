@@ -237,20 +237,15 @@ test("typing an initiative survives changes made by others", async ({
     dm.locator(".char-item", { hasText: "Aria" }),
     cell(dm, 1, 1),
   );
-  const initiativeOf = (page, name = "Bea") =>
-    page.locator(".char-item", { hasText: name }).locator(".char-initiative");
+  const initiativeOf = (page) =>
+    page.locator(".char-item", { hasText: "Bea" }).locator(".char-initiative");
 
   await initiativeOf(player).click();
   await player.keyboard.type("1");
   // As when the player looks at another window for a moment.
   await initiativeOf(player).dispatchEvent("blur");
-  // Not with the mouse: Firefox would make the DM's window the active one,
-  // and in a game each of them has their own computer.
-  await initiativeOf(dm, "Cid").evaluate((/** @type {any} */ el) => {
-    el.value = "12";
-    el.dispatchEvent(new Event("change"));
-  });
-  await expect(initiativeOf(player, "Cid")).toHaveValue("12");
+  await dragTo(dm, dm.locator(".token"), cell(dm, 3, 5));
+  await expect(cell(player, 3, 5).locator(".token")).toBeVisible();
   await player.keyboard.type("7");
   await player.keyboard.press("Enter");
 
