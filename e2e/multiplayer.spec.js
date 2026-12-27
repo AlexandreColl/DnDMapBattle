@@ -246,6 +246,9 @@ test("typing an initiative survives changes made by others", async ({
   await initiativeOf(player).dispatchEvent("blur");
   await dragTo(dm, dm.locator(".token"), cell(dm, 3, 5));
   await expect(cell(player, 3, 5).locator(".token")).toBeVisible();
+  // In Firefox the DM's window is now the active one, and gets the keys.
+  await player.bringToFront();
+  await expect(initiativeOf(player)).toBeFocused();
   await player.keyboard.type("7");
   await player.keyboard.press("Enter");
 
