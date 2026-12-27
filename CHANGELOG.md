@@ -6,6 +6,8 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Sin publicar]
 
+## [1.6.2] - 2026-12-27
+
 ### Corregido
 
 - Los turnos empiezan por el primero de la iniciativa: el máster lo veía como turno actual antes de empezar y, al pulsar `N`, se lo saltaba. Si se quita la ficha que tiene el turno, pasa a la siguiente en vez de volver al principio.
@@ -16,6 +18,10 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 - En Firefox ya se puede escribir la iniciativa en la lista de personajes. Al pulsar en el campo, el clic caía en sus flechas: sumaba 1 y no dejaba escribir.
 - Al generar una cuadrícula más pequeña, una criatura grande que ya no cabe entera se quita también de la pantalla del máster, no solo de la de los jugadores.
 - Tras _Limpiar todo_, los jugadores ya no siguen viendo «Turno enemigo».
+
+### Cambiado
+
+- Todas las dependencias están en su última versión compatible, también las que usan por dentro Socket.IO y Express.
 
 ### Seguridad
 
@@ -177,7 +183,8 @@ Primera versión estable.
 - Cargar una partida o importar personajes no se sincronizaba con los demás jugadores.
 - El zoom saltaba al llegar a los límites.
 
-[Sin publicar]: https://github.com/AlexandreColl/DnDMapBattle/compare/v1.6.1...HEAD
+[Sin publicar]: https://github.com/AlexandreColl/DnDMapBattle/compare/v1.6.2...HEAD
+[1.6.2]: https://github.com/AlexandreColl/DnDMapBattle/compare/v1.6.1...v1.6.2
 [1.6.1]: https://github.com/AlexandreColl/DnDMapBattle/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/AlexandreColl/DnDMapBattle/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/AlexandreColl/DnDMapBattle/compare/v1.4.0...v1.5.0
