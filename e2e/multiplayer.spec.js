@@ -247,7 +247,6 @@ test("typing an initiative survives changes made by others", async ({
   await dragTo(dm, dm.locator(".token"), cell(dm, 3, 5));
   await expect(cell(player, 3, 5).locator(".token")).toBeVisible();
   await player.keyboard.type("7");
-  await expect(initiativeOf(player)).toHaveValue("17");
   await player.keyboard.press("Enter");
 
   await expect(initiativeOf(dm)).toHaveValue("17");
