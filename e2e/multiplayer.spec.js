@@ -96,6 +96,39 @@ test("turns follow initiative and sync", async ({ openDm, openPlayer }) => {
   await expect(player.locator("#turn-display")).toHaveText("Aria");
 });
 
+test("turns start at the top and pass on when their owner leaves", async ({
+  openDm,
+  openPlayer,
+}) => {
+  const dm = await openDm();
+  const player = await openPlayer();
+  await generateGrid(dm, 5, 8);
+  const party = { Ana: 20, Bea: 15, Cid: 10 };
+  for (const [i, [name, initiative]] of Object.entries(party).entries()) {
+    await addCharacter(dm, { name, initiative });
+    await dragTo(
+      dm,
+      dm.locator(".char-item", { hasText: name }),
+      cell(dm, 1, 1 + 2 * i),
+    );
+  }
+
+  // Nobody has the turn until the DM starts, and then it is the first one.
+  await expect(dm.locator("#turn-display")).toHaveText("—");
+  await expect(dm.locator("#turn-sub")).toHaveText("Listo para empezar");
+  await dm.keyboard.press("n");
+  await expect(dm.locator("#turn-display")).toHaveText("Ana");
+  await expect(player.locator("#turn-display")).toHaveText("Ana");
+  await dm.keyboard.press("n");
+  await expect(player.locator("#turn-display")).toHaveText("Bea");
+
+  // Bea leaves during her turn: Cid is next, on both screens.
+  await cell(dm, 1, 3).locator(".token").click();
+  await dm.locator("#token-menu-remove").click();
+  await expect(dm.locator("#turn-display")).toHaveText("Cid");
+  await expect(player.locator("#turn-display")).toHaveText("Cid");
+});
+
 test("measuring shows the distance between two cells", async ({ openDm }) => {
   const dm = await openDm();
   await generateGrid(dm, 6, 6);

@@ -83,6 +83,7 @@ export const ca = {
   "turn.outOfSight": "Fora de la vostra vista",
   "turn.initiative": "Iniciativa {value}",
   "turn.placeTokens": "Col·loca fitxes amb iniciativa",
+  "turn.ready": "A punt per començar",
   "turn.notStarted": "El màster encara no ha començat",
   "turn.of": "Torn de {name}",
   "turn.noneOnMap": "No hi ha personatges amb iniciativa al mapa",

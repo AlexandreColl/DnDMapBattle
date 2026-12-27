@@ -6,6 +6,10 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Sin publicar]
 
+### Corregido
+
+- Los turnos empiezan por el primero de la iniciativa: el máster lo veía como turno actual antes de empezar y, al pulsar `N`, se lo saltaba. Si se quita la ficha que tiene el turno, pasa a la siguiente en vez de volver al principio.
+
 ## [1.6.1] - 2026-12-08
 
 ### Seguridad

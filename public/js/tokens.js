@@ -18,7 +18,7 @@ import {
   openTokenMenu,
   refreshTokenMenu,
 } from "./token-menu.js";
-import { renderTurnTracker } from "./turns.js";
+import { passTurnFrom, renderTurnTracker } from "./turns.js";
 
 // Badges drawn on a token; the rest are counted in a "+N".
 const MAX_BADGES = 3;
@@ -179,6 +179,7 @@ export function placeOnCell(row, col, kind, id) {
 }
 
 export function removeToken(tokenId) {
+  passTurnFrom(state.tokens.find((t) => t.id === tokenId)?.characterId);
   state.tokens = state.tokens.filter((t) => t.id !== tokenId);
   if (state.hoveredTokenId === tokenId) state.hoveredTokenId = null;
   renderTokens();

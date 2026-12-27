@@ -84,6 +84,7 @@ export const es = {
   "turn.outOfSight": "Fuera de vuestra vista",
   "turn.initiative": "Iniciativa {value}",
   "turn.placeTokens": "Coloca fichas con iniciativa",
+  "turn.ready": "Listo para empezar",
   "turn.notStarted": "El máster aún no ha empezado",
   "turn.of": "Turno de {name}",
   "turn.noneOnMap": "No hay personajes con iniciativa en el mapa",

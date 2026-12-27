@@ -82,6 +82,7 @@ export const en = {
   "turn.outOfSight": "Out of your sight",
   "turn.initiative": "Initiative {value}",
   "turn.placeTokens": "Place tokens with initiative",
+  "turn.ready": "Ready to start",
   "turn.notStarted": "The DM has not started yet",
   "turn.of": "{name}'s turn",
   "turn.noneOnMap": "There are no characters with initiative on the map",

@@ -2,11 +2,7 @@
 import { $, $$ } from "./dom.js";
 import { renderCharacters } from "./characters.js";
 import { t } from "./i18n.js";
-import {
-  getInitiativeEntries,
-  nextTurn,
-  resolveCurrentTurn,
-} from "./lib/initiative.js";
+import { getInitiativeEntries, nextTurn } from "./lib/initiative.js";
 import { cssUrl, parseInitiative } from "./lib/sanitize.js";
 import { isDm } from "./roles.js";
 import { EVENTS } from "./shared/protocol.js";
@@ -80,18 +76,23 @@ function highlightCurrent() {
   );
 }
 
+/** The line under the current character's name. */
+function turnNote(current, list) {
+  if (!current) {
+    if (!isDm()) return t("turn.notStarted");
+    return list.length === 0 ? t("turn.placeTokens") : t("turn.ready");
+  }
+  if (current.initiative != null) {
+    return t("turn.initiative", { value: current.initiative });
+  }
+  // Players do not get enemy initiative.
+  return current.isEnemy ? t("turn.enemy") : t("turn.none");
+}
+
 /** Refreshes the current-turn card, the initiative bar and highlights. */
 export function renderTurnTracker() {
   const list = entries();
-  // Players show exactly the turn the server sent: their list may lack
-  // hidden enemies, so resolving it locally could point at someone else.
-  if (isDm()) {
-    state.currentTurnId = resolveCurrentTurn(list, state.currentTurnId);
-  }
-  // Players do not get enemy initiative, so they look the character up by id.
-  const current = isDm()
-    ? list.find((e) => e.char.id === state.currentTurnId)?.char
-    : state.characters.find((c) => c.id === state.currentTurnId);
+  const current = state.characters.find((c) => c.id === state.currentTurnId);
 
   // Character names come from other players: always set as text.
   if (state.hiddenTurn && !current) {
@@ -99,13 +100,7 @@ export function renderTurnTracker() {
     turnSub.textContent = t("turn.outOfSight");
   } else {
     turnDisplay.textContent = current ? current.name : "—";
-    turnSub.textContent = current
-      ? current.initiative != null
-        ? t("turn.initiative", { value: current.initiative })
-        : t("turn.enemy")
-      : isDm()
-        ? t("turn.placeTokens")
-        : t("turn.notStarted");
+    turnSub.textContent = turnNote(current, list);
   }
   paintAvatar(turnAvatar, current);
   renderInitiativeBar(list);
@@ -134,6 +129,13 @@ export function advanceTurn() {
     return;
   }
   changeTurn(nextTurn(list, state.currentTurnId));
+}
+
+/** Passes the turn on when `charId`, about to leave the map, has it. */
+export function passTurnFrom(charId) {
+  if (charId !== state.currentTurnId) return;
+  const next = nextTurn(entries(), charId);
+  changeTurn(next === charId ? null : next);
 }
 
 export function initTurns() {

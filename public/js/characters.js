@@ -9,7 +9,7 @@ import { CELL, EVENTS, LIMITS } from "./shared/protocol.js";
 import { emit } from "./socket.js";
 import { state } from "./state.js";
 import { renderTokens } from "./tokens.js";
-import { paintAvatar, setInitiative } from "./turns.js";
+import { paintAvatar, passTurnFrom, setInitiative } from "./turns.js";
 import { confirmDialog, icon, toast } from "./ui.js";
 
 const allies = $("#roster-allies");
@@ -159,6 +159,7 @@ export function clearCharacters() {
 }
 
 export function removeCharacter(charId) {
+  passTurnFrom(charId);
   state.characters = state.characters.filter((c) => c.id !== charId);
   state.tokens = state.tokens.filter((t) => t.characterId !== charId);
   renderCharacters();
