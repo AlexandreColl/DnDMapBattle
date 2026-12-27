@@ -100,12 +100,6 @@ function createTokenElement(token, char) {
       removeToken(token.id);
     }
   });
-  el.addEventListener("mouseenter", () => {
-    state.hoveredTokenId = token.id;
-  });
-  el.addEventListener("mouseleave", () => {
-    if (state.hoveredTokenId === token.id) state.hoveredTokenId = null;
-  });
   // With the walls tool, dragging over a token paints its cell instead.
   // Players can only drag their allies.
   makeDraggable(el, {
@@ -181,7 +175,6 @@ export function placeOnCell(row, col, kind, id) {
 export function removeToken(tokenId) {
   passTurnFrom(state.tokens.find((t) => t.id === tokenId)?.characterId);
   state.tokens = state.tokens.filter((t) => t.id !== tokenId);
-  if (state.hoveredTokenId === tokenId) state.hoveredTokenId = null;
   renderTokens();
   calculateVision();
   emit(EVENTS.TOKEN_REMOVED, { tokenId });

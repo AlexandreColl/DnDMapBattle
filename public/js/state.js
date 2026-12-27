@@ -24,6 +24,5 @@ export const state = {
   measurePoints: [], // [{ row, col }, ...]
   currentTurnId: null,
   hiddenTurn: false, // a character the player cannot see is playing
-  hoveredTokenId: null,
   selectedTokenId: null, // token whose menu is open
 };

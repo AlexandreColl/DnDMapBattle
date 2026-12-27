@@ -8,7 +8,6 @@ import { initMap } from "./map.js";
 import { initPanels } from "./panels.js";
 import { initPersistence } from "./persistence.js";
 import { isDm } from "./roles.js";
-import { state } from "./state.js";
 import { initSync } from "./sync.js";
 import { closeTokenMenu, initTokenMenu } from "./token-menu.js";
 import { removeToken } from "./tokens.js";
@@ -54,9 +53,10 @@ function initKeyboard() {
       setTool(SHORTCUTS[key]);
     } else if (key === "n" && isDm()) {
       advanceTurn();
-    } else if (key === "d" && isDm() && state.hoveredTokenId != null) {
+    } else if (key === "d" && isDm()) {
       // D deletes the token under the mouse.
-      removeToken(state.hoveredTokenId);
+      const token = $(".token:hover");
+      if (token) removeToken(Number(token.dataset.tokenId));
     }
   });
 }

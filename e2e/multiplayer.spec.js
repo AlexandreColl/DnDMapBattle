@@ -82,6 +82,46 @@ test("the token menu removes a token from the map", async ({
   await expect(dm.locator(".char-item.off-board")).toHaveCount(1);
 });
 
+test("D removes the token under the mouse, not one that has moved away", async ({
+  openDm,
+  openPlayer,
+}) => {
+  const dm = await openDm();
+  const player = await openPlayer();
+  await generateGrid(dm, 5, 8);
+  for (const [name, col] of Object.entries({ Aria: 1, Bea: 5 })) {
+    await addCharacter(dm, { name });
+    await dragTo(
+      dm,
+      dm.locator(".char-item", { hasText: name }),
+      cell(dm, 1, col),
+    );
+  }
+
+  // The DM points at Aria, and a player moves her: nothing under the mouse.
+  await cell(dm, 1, 1).hover();
+  await dragTo(
+    player,
+    cell(player, 1, 1).locator(".token"),
+    cell(player, 3, 1),
+  );
+  await expect(cell(dm, 3, 1).locator(".token")).toBeVisible();
+  await dm.keyboard.press("d");
+  await expect(dm.locator(".token")).toHaveCount(2);
+
+  // Another token moving does not get in the way of removing this one.
+  await cell(dm, 3, 1).hover();
+  await dragTo(
+    player,
+    cell(player, 1, 5).locator(".token"),
+    cell(player, 3, 5),
+  );
+  await expect(cell(dm, 3, 5).locator(".token")).toBeVisible();
+  await dm.keyboard.press("d");
+  await expect(player.locator(".token")).toHaveCount(1);
+  await expect(cell(player, 3, 5).locator(".token")).toBeVisible();
+});
+
 test("walls painted by one DM reach another DM", async ({ openDm }) => {
   const dm = await openDm();
   const coDm = await openDm();
