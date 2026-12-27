@@ -243,6 +243,8 @@ describe("propiedades del servidor", () => {
         play(cmds, ({ before, state, cmd, accepted }) => {
           if (accepted && cmd.role === ROLES.PLAYER) {
             expect(beyondPlayers(state)).toEqual(beyondPlayers(before));
+            // Nor can they use up the token ids.
+            expect(state.nextTokenId - before.nextTokenId).toBeLessThan(2);
           }
         }),
       ),

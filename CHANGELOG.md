@@ -16,6 +16,10 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 - Al generar una cuadrícula más pequeña, una criatura grande que ya no cabe entera se quita también de la pantalla del máster, no solo de la de los jugadores.
 - Tras _Limpiar todo_, los jugadores ya no siguen viendo «Turno enemigo».
 
+### Seguridad
+
+- El servidor asigna los ids de las fichas en orden. Un cliente manipulado de la red podía agotarlos: no se podían colocar más fichas y, al reiniciar, el guardado automático no era válido y la partida empezaba de cero.
+
 ## [1.6.1] - 2026-12-08
 
 ### Seguridad

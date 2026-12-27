@@ -41,6 +41,8 @@ export function resetBoard() {
   clearCharacters();
   setMapImage(null);
   clearGrid();
+  state.nextCharId = 1;
+  state.nextTokenId = 1;
   resetView();
   renderCharacters();
   renderTurnTracker();
