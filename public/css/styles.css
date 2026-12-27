@@ -549,6 +549,8 @@ select {
 .char-item .char-initiative {
   width: 44px;
   flex: none;
+  /* Firefox: without the arrows, which take the clicks in such a small field. */
+  appearance: textfield;
   padding: 2px 4px;
   border: 1px solid transparent;
   border-radius: 4px;
