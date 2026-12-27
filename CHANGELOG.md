@@ -9,6 +9,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 ### Corregido
 
 - Los turnos empiezan por el primero de la iniciativa: el máster lo veía como turno actual antes de empezar y, al pulsar `N`, se lo saltaba. Si se quita la ficha que tiene el turno, pasa a la siguiente en vez de volver al principio.
+- Un mapa o una partida demasiado grandes para el servidor avisan al cargarlos. Antes el mapa se veía en la pantalla del máster, pero no llegaba a los jugadores. El máximo de un mapa son unos 12 MB y se cambia con `MAX_PAYLOAD_MB`.
 
 ## [1.6.1] - 2026-12-08
 

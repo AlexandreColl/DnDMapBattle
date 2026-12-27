@@ -106,7 +106,10 @@ function applyPlayerView(view) {
 }
 
 export function initSync() {
-  onRemote(EVENTS.SESSION, ({ role }) => applyRole(role));
+  onRemote(EVENTS.SESSION, ({ role, maxPayloadBytes }) => {
+    state.maxPayloadBytes = maxPayloadBytes;
+    applyRole(role);
+  });
   onRemote(EVENTS.PRESENCE, renderPresence);
   onRemote(EVENTS.PLAYER_VIEW, applyPlayerView);
   onRemote(EVENTS.VIEW_CENTERED, applyCenter);

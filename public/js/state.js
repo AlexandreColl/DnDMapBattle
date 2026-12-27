@@ -2,6 +2,7 @@
 export const state = {
   role: null, // ROLES.DM | ROLES.PLAYER, set by the server
   players: 0, // connected players (DM only)
+  maxPayloadBytes: Infinity, // largest message the server takes
   mapImage: null, // URL shown as background (blob: or data:)
   mapDataURL: null, // data: URL of the map, used for sync and save files
   imageNaturalWidth: 0,

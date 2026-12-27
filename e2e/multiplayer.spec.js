@@ -1,5 +1,6 @@
 // A DM and a player at the same table: changes must reach the other screen.
 import {
+  PNG,
   addCharacter,
   cell,
   dragTo,
@@ -32,6 +33,28 @@ test("grid, characters and tokens are shared between players", async ({
   await dragTo(dm, cell(dm, 2, 3).locator(".token"), cell(dm, 4, 6));
   await expect(cell(player, 4, 6).locator(".token")).toBeVisible();
   await expect(cell(player, 2, 3).locator(".token")).toHaveCount(0);
+});
+
+test("a map too large for the server is refused with a message", async ({
+  openDm,
+  openPlayer,
+}) => {
+  const dm = await openDm();
+  const player = await openPlayer();
+  const pickMap = (buffer) =>
+    dm
+      .locator("#map-upload")
+      .setInputFiles({ name: "mapa.png", mimeType: "image/png", buffer });
+  const hasMap = (page) =>
+    page.locator("#map-bg").evaluate((el) => el.style.backgroundImage !== "");
+
+  await pickMap(Buffer.concat([PNG, Buffer.alloc(13 * 1024 * 1024)]));
+  await expect(dm.locator(".toast.error")).toContainText("el máximo son 12 MB");
+  expect(await hasMap(dm)).toBe(false);
+
+  await pickMap(PNG);
+  await expect.poll(() => hasMap(player)).toBe(true);
+  expect(await hasMap(dm)).toBe(true);
 });
 
 test("the token menu removes a token from the map", async ({

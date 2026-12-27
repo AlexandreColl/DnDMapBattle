@@ -23,6 +23,7 @@ export const en = {
   "map.loaded": "Map loaded",
   "map.anyImage": "Any image",
   "map.needed": "Load a map first",
+  "map.tooLarge": "The map is too large: the limit is {max} MB",
   "grid.heading": "Grid",
   "grid.cols": "Cols",
   "grid.rows": "Rows",
@@ -59,6 +60,7 @@ export const en = {
   "file.invalidFormat": "Invalid format",
   "file.invalidGrid": "Invalid grid size",
   "file.missingData": "Characters or tokens are missing",
+  "file.tooLarge": "it is too large for the server",
   "setup.startPlay": "Start the game",
 
   "presence.heading": "Connected players",

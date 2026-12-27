@@ -24,6 +24,7 @@ export const ca = {
   "map.loaded": "Mapa carregat",
   "map.anyImage": "Qualsevol imatge",
   "map.needed": "Carrega un mapa primer",
+  "map.tooLarge": "El mapa pesa massa: el màxim són {max} MB",
   "grid.heading": "Quadrícula",
   "grid.cols": "Cols",
   "grid.rows": "Files",
@@ -60,6 +61,7 @@ export const ca = {
   "file.invalidFormat": "Format no vàlid",
   "file.invalidGrid": "Mida de quadrícula no vàlida",
   "file.missingData": "Hi falten personatges o fitxes",
+  "file.tooLarge": "pesa massa per al servidor",
   "setup.startPlay": "Començar la partida",
 
   "presence.heading": "Jugadors connectats",

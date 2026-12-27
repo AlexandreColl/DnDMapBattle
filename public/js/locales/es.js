@@ -25,6 +25,7 @@ export const es = {
   "map.loaded": "Mapa cargado",
   "map.anyImage": "Cualquier imagen",
   "map.needed": "Carga un mapa primero",
+  "map.tooLarge": "El mapa pesa demasiado: el máximo son {max} MB",
   "grid.heading": "Cuadrícula",
   "grid.cols": "Cols",
   "grid.rows": "Filas",
@@ -61,6 +62,7 @@ export const es = {
   "file.invalidFormat": "Formato no válido",
   "file.invalidGrid": "Tamaño de cuadrícula no válido",
   "file.missingData": "Faltan personajes o fichas",
+  "file.tooLarge": "pesa demasiado para el servidor",
   "setup.startPlay": "Empezar partida",
 
   "presence.heading": "Jugadores conectados",
