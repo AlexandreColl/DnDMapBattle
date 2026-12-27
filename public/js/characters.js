@@ -47,8 +47,10 @@ function createCharacterItem(char) {
   initiative.addEventListener("keydown", (e) => {
     if (e.key === "Enter") initiative.blur();
   });
-  // What was typed may have been capped, or changed by someone else.
+  // What was typed may have been capped, or changed by someone else. Going to
+  // another window also fires this, but the field is still being typed in.
   initiative.addEventListener("blur", () => {
+    if (document.activeElement === initiative) return;
     initiative.value = latest()?.initiative ?? "";
   });
 
@@ -107,7 +109,12 @@ function fillList(list, items, typing) {
 export function renderCharacters() {
   // Players only get the enemies they can see.
   enemiesTitle.textContent = isDm() ? t("roster.enemies") : t("roster.inSight");
-  const typing = $(".char-initiative:focus")?.closest(".char-item");
+  // Not ":focus", which does not match while the window is inactive.
+  const focused = document.activeElement;
+  /** @type {HTMLElement | null} */
+  const typing = focused?.matches(".char-initiative")
+    ? focused.closest(".char-item")
+    : null;
   const itemsOf = (isEnemy) =>
     state.characters
       .filter((c) => c.isEnemy === isEnemy)

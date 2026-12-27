@@ -242,6 +242,8 @@ test("typing an initiative survives changes made by others", async ({
 
   await initiativeOf(player).click();
   await player.keyboard.type("1");
+  // As when the player looks at another window for a moment.
+  await initiativeOf(player).dispatchEvent("blur");
   await dragTo(dm, dm.locator(".token"), cell(dm, 3, 5));
   await expect(cell(player, 3, 5).locator(".token")).toBeVisible();
   await player.keyboard.type("7");
