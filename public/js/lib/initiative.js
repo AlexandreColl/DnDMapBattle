@@ -9,16 +9,9 @@ export function getInitiativeEntries(tokens, characters) {
 }
 
 /**
- * The character whose turn it is: `currentId` if still in the order,
- * otherwise the first one. Null when nobody has initiative.
+ * The character after `currentId`, wrapping around: the first one when the
+ * turns have not started, null when nobody has initiative.
  */
-export function resolveCurrentTurn(entries, currentId) {
-  if (entries.length === 0) return null;
-  if (entries.some((e) => e.char.id === currentId)) return currentId;
-  return entries[0].char.id;
-}
-
-/** The character after `currentId`, wrapping around. */
 export function nextTurn(entries, currentId) {
   if (entries.length === 0) return null;
   const idx = entries.findIndex((e) => e.char.id === currentId);

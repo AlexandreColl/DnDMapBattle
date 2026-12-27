@@ -25,6 +25,8 @@ const DEFAULT_PUBLIC_DIR = path.join(
   "public",
 );
 
+const DEFAULT_MAX_PAYLOAD = 16 * 1024 * 1024;
+
 const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
   "script-src 'self'",
@@ -144,8 +146,9 @@ function limitRate(socket, state, logger, limit) {
  * @param {ReturnType<typeof createGameState>} state
  * @param {{ logger?: Pick<Console, "warn">, dmKey?: string | null,
  *   rateLimit?: { capacity: number, refillPerSecond: number },
- *   onChange?: () => void }} [options] `onChange` runs after each accepted
- *   change to the state.
+ *   maxPayloadBytes?: number, onChange?: () => void }} [options] clients are
+ *   told `maxPayloadBytes`, as a larger message closes their connection;
+ *   `onChange` runs after each accepted change to the state.
  */
 export function registerSocketHandlers(
   io,
@@ -154,12 +157,13 @@ export function registerSocketHandlers(
     logger = console,
     dmKey = null,
     rateLimit = DEFAULT_RATE_LIMIT,
+    maxPayloadBytes = DEFAULT_MAX_PAYLOAD,
     onChange = () => {},
   } = {},
 ) {
   io.on("connection", (socket) => {
     socket.data.role = roleFor(dmKey, socket.handshake.auth?.dmKey);
-    socket.emit(EVENTS.SESSION, { role: socket.data.role });
+    socket.emit(EVENTS.SESSION, { role: socket.data.role, maxPayloadBytes });
     sendSnapshot(socket, state);
     sendPresence(io);
     socket.on("disconnect", () => sendPresence(io));
@@ -198,7 +202,7 @@ export function registerSocketHandlers(
  */
 export function createApp({
   publicDir = DEFAULT_PUBLIC_DIR,
-  maxPayloadBytes = 16 * 1024 * 1024,
+  maxPayloadBytes = DEFAULT_MAX_PAYLOAD,
   logger = console,
   dmKey = null,
   rateLimit = DEFAULT_RATE_LIMIT,
@@ -220,6 +224,7 @@ export function createApp({
     logger,
     dmKey,
     rateLimit,
+    maxPayloadBytes,
     onChange: () => autosave?.schedule(),
   });
 

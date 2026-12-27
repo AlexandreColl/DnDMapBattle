@@ -63,3 +63,24 @@ test("a large enemy covers several cells and shows when any is in sight", async 
   await expect(cell(dm, 1, 4).locator(".token")).toHaveCount(1);
   expect(await widthInCells(dm, 2)).toBe(4);
 });
+
+test("a smaller grid drops a large token that no longer fits", async ({
+  openDm,
+  openPlayer,
+}) => {
+  const dm = await openDm();
+  const player = await openPlayer();
+  await generateGrid(dm, 8, 8);
+  await addCharacter(dm, { name: "Oso", size: 2 });
+  await dragTo(
+    dm,
+    dm.locator(".char-item", { hasText: "Oso" }),
+    cell(dm, 4, 4),
+  );
+  await expect(player.locator(".token")).toHaveCount(1);
+
+  // Its top-left corner, in row 4, still fits in 5 rows; the rest does not.
+  await generateGrid(dm, 5, 8);
+  await expect(player.locator(".token")).toHaveCount(0);
+  await expect(dm.locator(".token")).toHaveCount(0);
+});

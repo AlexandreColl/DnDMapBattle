@@ -5,6 +5,7 @@ import {
   coveredCells,
   fitsGrid,
   resizeCharacter,
+  tokensInside,
 } from "../../public/js/lib/size.js";
 
 describe("creature size", () => {
@@ -20,6 +21,14 @@ describe("creature size", () => {
     expect(fitsGrid(3, 3, 2, 5, 5)).toBe(true);
     expect(fitsGrid(4, 3, 2, 5, 5)).toBe(false);
     expect(fitsGrid(-1, 0, 1, 5, 5)).toBe(false);
+  });
+
+  it("keeps only the tokens that lie whole inside the grid", () => {
+    const characters = [{ id: 1, size: 2 }, { id: 2 }];
+    const big = { id: 1, characterId: 1, row: 3, col: 0 };
+    const small = { id: 2, characterId: 2, row: 3, col: 2 };
+    expect(tokensInside([big, small], characters, 5, 5)).toEqual([big, small]);
+    expect(tokensInside([big, small], characters, 4, 5)).toEqual([small]);
   });
 
   it("centers a dropped token on the cell and keeps it inside", () => {

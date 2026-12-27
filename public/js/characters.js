@@ -9,7 +9,7 @@ import { CELL, EVENTS, LIMITS } from "./shared/protocol.js";
 import { emit } from "./socket.js";
 import { state } from "./state.js";
 import { renderTokens } from "./tokens.js";
-import { paintAvatar, setInitiative } from "./turns.js";
+import { paintAvatar, passTurnFrom, setInitiative } from "./turns.js";
 import { confirmDialog, icon, toast } from "./ui.js";
 
 const allies = $("#roster-allies");
@@ -38,9 +38,21 @@ function createCharacterItem(char) {
   initiative.placeholder = "—";
   initiative.title = t("roster.initiative");
   initiative.value = char.initiative ?? "";
-  initiative.addEventListener("change", () =>
-    setInitiative(char, initiative.value.trim()),
-  );
+  // The item may outlive `char`, replaced by the updates from the server.
+  const latest = () => state.characters.find((c) => c.id === char.id);
+  initiative.addEventListener("change", () => {
+    const current = latest();
+    if (current) setInitiative(current, initiative.value.trim());
+  });
+  initiative.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") initiative.blur();
+  });
+  // What was typed may have been capped, or changed by someone else. Going to
+  // another window also fires this, but the field is still being typed in.
+  initiative.addEventListener("blur", () => {
+    if (document.activeElement === initiative) return;
+    initiative.value = latest()?.initiative ?? "";
+  });
 
   const removeBtn = document.createElement("button");
   removeBtn.className = "icon-btn ghost remove-char";
@@ -79,19 +91,40 @@ function createCharacterItem(char) {
   return item;
 }
 
+/**
+ * Fills `list` with `items`. If `typing` is one of them it stays in place:
+ * taken out of the page, it would lose the focus and what is being typed.
+ */
+function fillList(list, items, typing) {
+  const at = items.indexOf(typing);
+  if (at === -1) {
+    list.replaceChildren(...items);
+    return;
+  }
+  for (const el of [...list.children]) if (el !== typing) el.remove();
+  typing.before(...items.slice(0, at));
+  typing.after(...items.slice(at + 1));
+}
+
 export function renderCharacters() {
   // Players only get the enemies they can see.
   enemiesTitle.textContent = isDm() ? t("roster.enemies") : t("roster.inSight");
-  const items = state.characters.map((char) => [
-    char,
-    createCharacterItem(char),
-  ]);
-  allies.replaceChildren(
-    ...items.filter(([c]) => !c.isEnemy).map(([, el]) => el),
-  );
-  enemies.replaceChildren(
-    ...items.filter(([c]) => c.isEnemy).map(([, el]) => el),
-  );
+  // Not ":focus", which does not match while the window is inactive.
+  const focused = document.activeElement;
+  /** @type {HTMLElement | null} */
+  const typing = focused?.matches(".char-initiative")
+    ? focused.closest(".char-item")
+    : null;
+  const itemsOf = (isEnemy) =>
+    state.characters
+      .filter((c) => c.isEnemy === isEnemy)
+      .map((c) =>
+        typing?.dataset.charId === String(c.id)
+          ? typing
+          : createCharacterItem(c),
+      );
+  fillList(allies, itemsOf(false), typing);
+  fillList(enemies, itemsOf(true), typing);
   refreshRosterState();
 }
 
@@ -159,6 +192,7 @@ export function clearCharacters() {
 }
 
 export function removeCharacter(charId) {
+  passTurnFrom(charId);
   state.characters = state.characters.filter((c) => c.id !== charId);
   state.tokens = state.tokens.filter((t) => t.characterId !== charId);
   renderCharacters();

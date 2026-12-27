@@ -20,7 +20,7 @@ export const EVENTS = Object.freeze({
   SIZE_CHANGED: "size:changed",
   TURN_CHANGED: "turn:changed",
   // Server → client only.
-  SESSION: "session", // { role } right after connecting
+  SESSION: "session", // { role, maxPayloadBytes } right after connecting
   PRESENCE: "presence", // { dms, players } to the DMs
   PLAYER_VIEW: "player:view", // what a player may see, after every change
 });
