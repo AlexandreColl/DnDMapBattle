@@ -197,16 +197,20 @@ export const reducers = {
       if (state.tokens.some((t) => t.id === data.token.id)) {
         reject("ya hay una ficha con ese id");
       }
+      // Ids are given in order. One far ahead would use them up: no more
+      // tokens could be placed, and the autosave would not load.
+      if (data.token.id > state.nextTokenId) {
+        reject("id de ficha fuera de orden");
+      }
       state.tokens.push({
         ...data.token,
         characterId: data.characterId,
         row: data.row,
         col: data.col,
       });
-      state.nextTokenId = nextId(state.nextTokenId, data.nextTokenId, [
-        data.token,
-      ]);
+      state.nextTokenId = Math.max(state.nextTokenId, data.token.id + 1);
     }
+    data.nextTokenId = state.nextTokenId;
     return data;
   },
 

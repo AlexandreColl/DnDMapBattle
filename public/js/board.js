@@ -16,6 +16,7 @@ import {
   normalizeCharacter,
   normalizeToken,
 } from "./lib/sanitize.js";
+import { tokensInside } from "./lib/size.js";
 import { setMapImage } from "./map.js";
 import { clearMeasurement } from "./measure.js";
 import { CELL, EVENTS, LIMITS } from "./shared/protocol.js";
@@ -32,6 +33,7 @@ function resetTransientUi() {
   closeTokenMenu();
   clearMeasurement();
   state.currentTurnId = null;
+  state.hiddenTurn = false;
 }
 
 export function resetBoard() {
@@ -39,6 +41,8 @@ export function resetBoard() {
   clearCharacters();
   setMapImage(null);
   clearGrid();
+  state.nextCharId = 1;
+  state.nextTokenId = 1;
   resetView();
   renderCharacters();
   renderTurnTracker();
@@ -58,9 +62,11 @@ export function loadMatrices(cellStates, wallCells) {
 }
 
 export function loadTokens(tokens) {
-  state.tokens = (Array.isArray(tokens) ? tokens : [])
-    .map((t) => normalizeToken(t, state.gridRows, state.gridCols))
+  const { gridRows: rows, gridCols: cols } = state;
+  const valid = (Array.isArray(tokens) ? tokens : [])
+    .map((t) => normalizeToken(t, rows, cols))
     .filter(Boolean);
+  state.tokens = tokensInside(valid, state.characters, rows, cols);
   state.nextTokenId = Math.max(1, ...state.tokens.map((t) => t.id + 1));
 }
 

@@ -104,6 +104,22 @@ describe("game reducers", () => {
     ).toThrow("personaje desconocido");
   });
 
+  it("gives token ids in order, whatever the client says", () => {
+    apply(state, EVENTS.CHARACTER_ADDED, { character: hero, nextCharId: 2 });
+    const place = (id) =>
+      apply(state, EVENTS.TOKEN_PLACED, {
+        characterId: 1,
+        row: 0,
+        col: 0,
+        token: { id, characterId: 1, row: 0, col: 0 },
+        nextTokenId: Number.MAX_SAFE_INTEGER,
+      });
+    expect(() => place(Number.MAX_SAFE_INTEGER)).toThrow("fuera de orden");
+    expect(state.tokens).toHaveLength(0);
+    expect(place(1).nextTokenId).toBe(2);
+    expect(state.nextTokenId).toBe(2);
+  });
+
   it("rejects fog and walls that do not match the grid", () => {
     expect(() =>
       apply(state, EVENTS.FOG_UPDATED, {

@@ -6,6 +6,27 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Sin publicar]
 
+## [1.6.2] - 2026-12-27
+
+### Corregido
+
+- Los turnos empiezan por el primero de la iniciativa: el máster lo veía como turno actual antes de empezar y, al pulsar `N`, se lo saltaba. Si se quita la ficha que tiene el turno, pasa a la siguiente en vez de volver al principio.
+- Un mapa o una partida demasiado grandes para el servidor avisan al cargarlos. Antes el mapa se veía en la pantalla del máster, pero no llegaba a los jugadores. El máximo de un mapa son unos 12 MB y se cambia con `MAX_PAYLOAD_MB`.
+- `D` quita solo la ficha que está bajo el ratón: antes podía borrar otra que un jugador acababa de mover.
+- Al perder la conexión aparece un aviso hasta que vuelve, y lo que se cambie mientras tanto se deshace al reconectar. Antes esos cambios llegaban al servidor, pero la pantalla del máster volvía a lo anterior y dejaba de coincidir con la partida.
+- Un jugador ya no pierde la iniciativa que está escribiendo cuando otro cambia algo en la partida o al mirar otra ventana.
+- En Firefox ya se puede escribir la iniciativa en la lista de personajes. Al pulsar en el campo, el clic caía en sus flechas: sumaba 1 y no dejaba escribir.
+- Al generar una cuadrícula más pequeña, una criatura grande que ya no cabe entera se quita también de la pantalla del máster, no solo de la de los jugadores.
+- Tras _Limpiar todo_, los jugadores ya no siguen viendo «Turno enemigo».
+
+### Cambiado
+
+- Todas las dependencias están en su última versión compatible, también las que usan por dentro Socket.IO y Express.
+
+### Seguridad
+
+- El servidor asigna los ids de las fichas en orden. Un cliente manipulado de la red podía agotarlos: no se podían colocar más fichas y, al reiniciar, el guardado automático no era válido y la partida empezaba de cero.
+
 ## [1.6.1] - 2026-12-08
 
 ### Seguridad
@@ -162,7 +183,8 @@ Primera versión estable.
 - Cargar una partida o importar personajes no se sincronizaba con los demás jugadores.
 - El zoom saltaba al llegar a los límites.
 
-[Sin publicar]: https://github.com/AlexandreColl/DnDMapBattle/compare/v1.6.1...HEAD
+[Sin publicar]: https://github.com/AlexandreColl/DnDMapBattle/compare/v1.6.2...HEAD
+[1.6.2]: https://github.com/AlexandreColl/DnDMapBattle/compare/v1.6.1...v1.6.2
 [1.6.1]: https://github.com/AlexandreColl/DnDMapBattle/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/AlexandreColl/DnDMapBattle/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/AlexandreColl/DnDMapBattle/compare/v1.4.0...v1.5.0

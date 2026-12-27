@@ -99,6 +99,22 @@ test("enemies in the fog are hidden from players, not from the DM", async ({
   await expect(player.locator("#enemies-title")).toHaveText("A la vista");
 });
 
+test("clearing the board also ends a hidden enemy's turn", async ({
+  openDm,
+  openPlayer,
+}) => {
+  const dm = await openDm();
+  const player = await openPlayer();
+  await setUpTable(dm);
+  await dm.locator("#turn-start").click();
+  await expect(player.locator("#turn-display")).toHaveText("Turno enemigo");
+
+  await dm.locator('[data-panel="setup"]').click();
+  await dm.locator("#clear-all").click();
+  await dm.locator("#confirm-ok").click();
+  await expect(player.locator("#turn-display")).toHaveText("—");
+});
+
 test("players move allies but not enemies", async ({ openDm, openPlayer }) => {
   const dm = await openDm();
   const player = await openPlayer();

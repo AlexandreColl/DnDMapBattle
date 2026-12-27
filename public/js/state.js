@@ -2,6 +2,7 @@
 export const state = {
   role: null, // ROLES.DM | ROLES.PLAYER, set by the server
   players: 0, // connected players (DM only)
+  maxPayloadBytes: Infinity, // largest message the server takes
   mapImage: null, // URL shown as background (blob: or data:)
   mapDataURL: null, // data: URL of the map, used for sync and save files
   imageNaturalWidth: 0,
@@ -23,6 +24,5 @@ export const state = {
   measurePoints: [], // [{ row, col }, ...]
   currentTurnId: null,
   hiddenTurn: false, // a character the player cannot see is playing
-  hoveredTokenId: null,
   selectedTokenId: null, // token whose menu is open
 };

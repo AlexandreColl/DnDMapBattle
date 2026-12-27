@@ -18,7 +18,10 @@ export function icon(name) {
 
 const toasts = $("#toasts");
 
-/** Shows a short message in the corner of the map. */
+/**
+ * Shows a short message in the corner of the map, or one that stays until the
+ * returned function is called when `duration` is 0.
+ */
 export function toast(message, { kind = "info", duration = 3500 } = {}) {
   const el = document.createElement("div");
   el.className = `toast pill ${kind}`;
@@ -29,10 +32,12 @@ export function toast(message, { kind = "info", duration = 3500 } = {}) {
   }[kind];
   el.append(icon(iconName ?? "info-circle"), message);
   toasts.appendChild(el);
-  setTimeout(() => {
+  const close = () => {
     el.classList.add("leaving");
     setTimeout(() => el.remove(), 300);
-  }, duration);
+  };
+  if (duration > 0) setTimeout(close, duration);
+  return close;
 }
 
 const confirmDialogEl = $("#confirm-dialog");

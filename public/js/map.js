@@ -15,8 +15,9 @@ import {
 import { t } from "./i18n.js";
 import { cssUrl, isSafeImageUrl } from "./lib/sanitize.js";
 import { EVENTS } from "./shared/protocol.js";
-import { emit } from "./socket.js";
+import { emit, fitsInMessage } from "./socket.js";
 import { state } from "./state.js";
+import { toast } from "./ui.js";
 
 const thumb = $("#map-thumb");
 const mapName = $("#map-name");
@@ -70,12 +71,20 @@ export function setMapImage(
 export function initMap() {
   $("#map-upload").addEventListener("change", async (e) => {
     const file = e.target.files[0];
+    e.target.value = ""; // so the same file can be picked again
     if (!file) return;
-    const blobUrl = URL.createObjectURL(file);
-    setMapImage(blobUrl, { dataUrl: null, autoFit: true, name: file.name });
     const dataUrl = await readFileAsDataURL(file);
-    if (state.mapImage !== blobUrl) return;
-    state.mapDataURL = dataUrl;
+    if (!fitsInMessage({ mapImage: dataUrl })) {
+      // Base64 takes 4 bytes for every 3 of the file.
+      const max = Math.floor((state.maxPayloadBytes * 0.75) / 1024 ** 2);
+      toast(t("map.tooLarge", { max }), { kind: "error", duration: 6000 });
+      return;
+    }
+    setMapImage(URL.createObjectURL(file), {
+      dataUrl,
+      autoFit: true,
+      name: file.name,
+    });
     emit(EVENTS.MAP_CHANGED, { mapImage: dataUrl });
   });
 }

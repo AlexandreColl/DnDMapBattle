@@ -12,7 +12,7 @@ import {
 } from "./lib/save-file.js";
 import { showPanel } from "./panels.js";
 import { EVENTS } from "./shared/protocol.js";
-import { emit, withoutEmitting } from "./socket.js";
+import { emit, fitsInMessage, withoutEmitting } from "./socket.js";
 import { state } from "./state.js";
 import { toast } from "./ui.js";
 
@@ -33,6 +33,7 @@ function saveGame() {
 async function loadGame(file) {
   try {
     const data = parseSaveFile(await readFileAsText(file));
+    if (!fitsInMessage(data)) throw new SaveFileError("file.tooLarge");
     withoutEmitting(() => applyFullState(data, { restoreView: true }));
     emit(EVENTS.STATE_FULL, snapshotState());
     showPanel("play");

@@ -17,7 +17,7 @@ export const DM_KEY = "TEST-DM-KEY";
  *   options?: import("@playwright/test").BrowserContextOptions,
  * ) => Promise<Page>} OpenPage
  * @typedef {{
- *   serverUrl: string,
+ *   gameServer: { url: string, io: import("socket.io").Server },
  *   openPage: (role: "dm" | "player", options?: import("@playwright/test").BrowserContextOptions) => Promise<Page>,
  *   openDm: OpenPage,
  *   openPlayer: OpenPage,
@@ -34,7 +34,7 @@ export const DM_KEY = "TEST-DM-KEY";
 export const test = base.extend({
   // A server with an empty game, so tests never share state.
   // eslint-disable-next-line no-empty-pattern -- Playwright requires it
-  serverUrl: async ({}, use) => {
+  gameServer: async ({}, use) => {
     const { server, io } = createApp({ logger: { warn() {} }, dmKey: DM_KEY });
     await new Promise((resolve) =>
       server.listen(0, "127.0.0.1", () => resolve(undefined)),
@@ -42,13 +42,14 @@ export const test = base.extend({
     const { port } = /** @type {import("node:net").AddressInfo} */ (
       server.address()
     );
-    await use(`http://127.0.0.1:${port}`);
+    await use({ url: `http://127.0.0.1:${port}`, io });
     await new Promise((resolve) => io.close(resolve));
   },
 
   // Opens the game in a new browser context, as DM (with the key in the
   // link) or as a player. The test fails if any page throws an uncaught error.
-  openPage: async ({ browser, serverUrl }, use) => {
+  openPage: async ({ browser, gameServer }, use) => {
+    const { url } = gameServer;
     const contexts = [];
     const errors = [];
     await use(async (role, options = {}) => {
@@ -56,7 +57,7 @@ export const test = base.extend({
       contexts.push(context);
       const page = await context.newPage();
       page.on("pageerror", (err) => errors.push(err.message));
-      await page.goto(role === "dm" ? `${serverUrl}/#dm=${DM_KEY}` : serverUrl);
+      await page.goto(role === "dm" ? `${url}/#dm=${DM_KEY}` : url);
       await expect(page.locator("body")).toHaveAttribute("data-role", role);
       return page;
     });

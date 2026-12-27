@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { io as connect } from "socket.io-client";
 import { afterEach, describe, expect, it } from "vitest";
 import { EVENTS } from "../../public/js/shared/protocol.js";
@@ -37,8 +37,8 @@ describe("rate limiter", () => {
     expect(eventCost("anything")).toBe(1);
   });
 
-  it("never lets through more than the capacity plus what was refilled", () => {
-    fc.assert(
+  it("never lets through more than the capacity plus what was refilled", async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 1, max: 50 }),
         fc.integer({ min: 0, max: 20 }),

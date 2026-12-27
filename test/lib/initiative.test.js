@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import {
   getInitiativeEntries,
   nextTurn,
-  resolveCurrentTurn,
 } from "../../public/js/lib/initiative.js";
 
 const characters = [
@@ -29,15 +28,10 @@ describe("initiative order", () => {
     expect(getInitiativeEntries([tokens[0]], characters)).toHaveLength(1);
   });
 
-  it("keeps the current turn when still valid, else starts from the top", () => {
-    expect(resolveCurrentTurn(entries, 1)).toBe(1);
-    expect(resolveCurrentTurn(entries, 3)).toBe(2);
-    expect(resolveCurrentTurn([], 1)).toBe(null);
-  });
-
-  it("advances and wraps around", () => {
+  it("starts from the top, advances and wraps around", () => {
     expect(nextTurn(entries, 2)).toBe(1);
     expect(nextTurn(entries, 4)).toBe(2);
     expect(nextTurn(entries, null)).toBe(2);
+    expect(nextTurn([], 1)).toBe(null);
   });
 });
