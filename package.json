@@ -1,6 +1,6 @@
 {
   "name": "dndmapbattle",
-  "version": "1.6.2",
+  "version": "1.6.3",
   "private": true,
   "description": "DnD Battle Map - simulador de batallas multijugador",
   "license": "MIT",
