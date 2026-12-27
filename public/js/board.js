@@ -33,6 +33,7 @@ function resetTransientUi() {
   closeTokenMenu();
   clearMeasurement();
   state.currentTurnId = null;
+  state.hiddenTurn = false;
 }
 
 export function resetBoard() {
