@@ -1,6 +1,6 @@
 // Property-based tests: random sequences of events, valid and invalid, from
 // DMs and players, checked against rules that must always hold.
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { ZodError } from "zod";
 import { matrixMatches } from "../../public/js/lib/geometry.js";
@@ -219,8 +219,8 @@ function beyondPlayers(state) {
 }
 
 describe("propiedades del servidor", () => {
-  it("un evento rechazado no cambia nada", () => {
-    fc.assert(
+  it("un evento rechazado no cambia nada", async () => {
+    await fc.assert(
       fc.property(commands, (cmds) =>
         play(cmds, ({ before, state, accepted }) => {
           if (!accepted) expect(state).toEqual(before);
@@ -229,16 +229,16 @@ describe("propiedades del servidor", () => {
     );
   });
 
-  it("el estado siempre es coherente", () => {
-    fc.assert(
+  it("el estado siempre es coherente", async () => {
+    await fc.assert(
       fc.property(commands, (cmds) =>
         play(cmds, ({ state }) => expectConsistent(state)),
       ),
     );
   });
 
-  it("un jugador solo cambia fichas, iniciativa, vida y estados de aliados", () => {
-    fc.assert(
+  it("un jugador solo cambia fichas, iniciativa, vida y estados de aliados", async () => {
+    await fc.assert(
       fc.property(commands, (cmds) =>
         play(cmds, ({ before, state, cmd, accepted }) => {
           if (accepted && cmd.role === ROLES.PLAYER) {
@@ -249,8 +249,8 @@ describe("propiedades del servidor", () => {
     );
   });
 
-  it("un jugador nunca ve enemigos en la niebla, ni su iniciativa ni su vida", () => {
-    fc.assert(
+  it("un jugador nunca ve enemigos en la niebla, ni su iniciativa ni su vida", async () => {
+    await fc.assert(
       fc.property(commands, (cmds) =>
         play(cmds, ({ state }) => {
           const view = playerView(state);
@@ -287,8 +287,8 @@ describe("propiedades del servidor", () => {
     );
   });
 
-  it("solo la clave exacta da el rol de máster", () => {
-    fc.assert(
+  it("solo la clave exacta da el rol de máster", async () => {
+    await fc.assert(
       fc.property(
         fc.string({ minLength: 6 }),
         fc.anything(),
