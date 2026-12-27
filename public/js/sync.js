@@ -24,12 +24,12 @@ import { setMapImage } from "./map.js";
 import { showPanel } from "./panels.js";
 import { isDm } from "./roles.js";
 import { EVENTS, ROLES } from "./shared/protocol.js";
-import { onRemote } from "./socket.js";
+import { onRemote, socket } from "./socket.js";
 import { state } from "./state.js";
 import { setTool } from "./tools.js";
 import { renderTokens } from "./tokens.js";
 import { announceTurn, renderTurnTracker } from "./turns.js";
-import { icon } from "./ui.js";
+import { icon, toast } from "./ui.js";
 import { applyCenter } from "./view.js";
 import { applyWallCells } from "./walls.js";
 
@@ -105,7 +105,20 @@ function applyPlayerView(view) {
   }
 }
 
+/** Tells the user while there is no connection, as changes are not sent. */
+function watchConnection() {
+  let closeNotice = null;
+  socket.on("disconnect", () => {
+    closeNotice = toast(t("connection.lost"), { kind: "error", duration: 0 });
+  });
+  socket.on("connect", () => {
+    closeNotice?.();
+    closeNotice = null;
+  });
+}
+
 export function initSync() {
+  watchConnection();
   onRemote(EVENTS.SESSION, ({ role, maxPayloadBytes }) => {
     state.maxPayloadBytes = maxPayloadBytes;
     applyRole(role);
@@ -115,8 +128,9 @@ export function initSync() {
   onRemote(EVENTS.VIEW_CENTERED, applyCenter);
 
   onRemote(EVENTS.STATE_FULL, (data) => {
-    if (!hasBoardData(data)) return;
+    // Even an empty board replaces what this device had before reconnecting.
     applyFullState(data);
+    if (!hasBoardData(data)) return;
     // Joining a game already in progress: go straight to the play panel.
     if (!joined && (data.gridRows > 0 || !isDm())) showPanel("play");
     joined = true;

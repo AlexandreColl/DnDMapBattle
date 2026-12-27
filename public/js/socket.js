@@ -15,10 +15,13 @@ let silenced = 0;
 
 /**
  * Sends a change to the other clients, unless we are applying a remote one
- * or this device's role may not send it.
+ * or this device's role may not send it. Offline changes are dropped: sent
+ * late, they would not match the board the server sends on reconnecting.
  */
 export function emit(event, payload) {
-  if (silenced === 0 && canSend(event)) socket.emit(event, payload);
+  if (silenced === 0 && socket.connected && canSend(event)) {
+    socket.emit(event, payload);
+  }
 }
 
 /** Whether the server takes `payload`: a larger one closes the connection. */

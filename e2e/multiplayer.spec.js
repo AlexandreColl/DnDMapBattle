@@ -122,6 +122,38 @@ test("D removes the token under the mouse, not one that has moved away", async (
   await expect(cell(player, 3, 5).locator(".token")).toBeVisible();
 });
 
+test("changes made offline are undone when the connection is back", async ({
+  gameServer: { io },
+  openDm,
+}) => {
+  const dm = await openDm();
+  await generateGrid(dm, 5, 8);
+  await addCharacter(dm, { name: "Aria" });
+  await dragTo(
+    dm,
+    dm.locator(".char-item", { hasText: "Aria" }),
+    cell(dm, 1, 1),
+  );
+
+  // The connection drops, and no new ones get through.
+  const lost = dm.locator(".toast", { hasText: "Sin conexión" });
+  io.engine.opts.allowRequest = (_req, done) => done("offline", false);
+  for (const socket of io.sockets.sockets.values()) socket.conn.close();
+  await expect(lost).toBeVisible();
+  await dragTo(dm, dm.locator(".token"), cell(dm, 3, 6));
+  await expect(cell(dm, 3, 6).locator(".token")).toBeVisible();
+
+  io.engine.opts.allowRequest = undefined;
+  await expect(cell(dm, 1, 1).locator(".token")).toBeVisible({
+    timeout: 15_000,
+  });
+  await expect(lost).toHaveCount(0);
+
+  // The DM and the server agree again: a new device sees the same.
+  const other = await openDm();
+  await expect(cell(other, 1, 1).locator(".token")).toBeVisible();
+});
+
 test("walls painted by one DM reach another DM", async ({ openDm }) => {
   const dm = await openDm();
   const coDm = await openDm();

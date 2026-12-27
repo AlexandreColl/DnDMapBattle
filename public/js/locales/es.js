@@ -69,6 +69,8 @@ export const es = {
   "presence.none": "Ningún jugador",
   "presence.one": "1 jugador",
   "presence.many": "{count} jugadores",
+  "connection.lost":
+    "Sin conexión con el servidor: los cambios no se guardarán hasta que vuelva",
   "view.centerAll": "Centrar a todos aquí",
   "view.centered": "Has centrado a todos en tu vista",
   "view.broughtByDm": "El máster te ha llevado a su vista",

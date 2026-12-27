@@ -67,6 +67,8 @@ export const en = {
   "presence.none": "No players",
   "presence.one": "1 player",
   "presence.many": "{count} players",
+  "connection.lost":
+    "No connection to the server: changes will not be saved until it is back",
   "view.centerAll": "Center everyone here",
   "view.centered": "You centered everyone on your view",
   "view.broughtByDm": "The DM brought you to their view",

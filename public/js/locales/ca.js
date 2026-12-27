@@ -68,6 +68,8 @@ export const ca = {
   "presence.none": "Cap jugador",
   "presence.one": "1 jugador",
   "presence.many": "{count} jugadors",
+  "connection.lost":
+    "Sense connexió amb el servidor: els canvis no es desaran fins que torni",
   "view.centerAll": "Centrar tothom aquí",
   "view.centered": "Has centrat tothom a la teva vista",
   "view.broughtByDm": "El màster t'ha portat a la seva vista",
